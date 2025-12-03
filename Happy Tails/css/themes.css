@@ -1,0 +1,113 @@
+/* ====== LIGHT MODE VARIABLES ====== */
+body.light-mode {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-tertiary: #868e96;
+    --accent-primary: #4361ee;
+    --accent-secondary: #3a0ca3;
+    --accent-success: #4cc9f0;
+    --accent-warning: #f72585;
+    --border-color: #dee2e6;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+}
+
+/* ====== DARK MODE VARIABLES ====== */
+body.dark-mode {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #121218;
+    --bg-tertiary: #1a1a24;
+    --text-primary: #f0f0f0;
+    --text-secondary: #b0b0c0;
+    --text-tertiary: #8888a0;
+    --accent-primary: #4361ee;
+    --accent-secondary: #3a0ca3;
+    --accent-success: #4cc9f0;
+    --accent-warning: #f72585;
+    --border-color: #2a2a35;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    --card-bg: rgba(18, 18, 24, 0.95);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+}
+
+/* ====== FULLCALENDAR THEME ADJUSTMENTS ====== */
+.light-mode .fc {
+    --fc-border-color: var(--border-color);
+    --fc-button-bg-color: var(--accent-primary);
+    --fc-button-border-color: var(--accent-primary);
+    --fc-button-hover-bg-color: #2a4bff;
+    --fc-button-hover-border-color: #2a4bff;
+    --fc-button-active-bg-color: var(--accent-secondary);
+    --fc-button-active-border-color: var(--accent-secondary);
+    --fc-neutral-bg-color: var(--bg-secondary);
+    --fc-page-bg-color: var(--bg-primary);
+}
+
+.dark-mode .fc {
+    --fc-border-color: var(--border-color);
+    --fc-button-bg-color: var(--accent-primary);
+    --fc-button-border-color: var(--accent-primary);
+    --fc-button-hover-bg-color: #2a4bff;
+    --fc-button-hover-border-color: #2a4bff;
+    --fc-button-active-bg-color: var(--accent-secondary);
+    --fc-button-active-border-color: var(--accent-secondary);
+    --fc-neutral-bg-color: var(--bg-secondary);
+    --fc-page-bg-color: var(--bg-secondary);
+    --fc-today-bg-color: rgba(67, 97, 238, 0.15);
+}
+
+.fc {
+    font-family: 'Inter', sans-serif;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.fc-toolbar-title {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-primary);
+}
+
+.fc-col-header-cell {
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+.fc-col-header-cell-cushion {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.fc-daygrid-day {
+    border-color: var(--border-color);
+}
+
+.fc-daygrid-day-number {
+    color: var(--text-secondary);
+}
+
+.fc-daygrid-day.fc-day-today {
+    background: rgba(67, 97, 238, 0.1);
+}
+
+.fc-button {
+    background: var(--accent-primary) !important;
+    border-color: var(--accent-primary) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.fc-button:hover {
+    background: #2a4bff !important;
+    transform: translateY(-2px);
+}
+
+.fc-button-active {
+    background: var(--accent-secondary) !important;
+}

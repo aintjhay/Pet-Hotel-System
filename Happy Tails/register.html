@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Pet | Happy Tails Pet Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light Mode Variables */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e9ecef;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --text-tertiary: #adb5bd;
+            --accent-primary: #4361ee;
+            --accent-secondary: #3a0ca3;
+            --accent-warning: #f72585;
+            --accent-success: #4cc9f0;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --radius-xl: 20px;
+            --transition: all 0.3s ease;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        .dark-mode {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-tertiary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-tertiary: #6c757d;
+            --accent-primary: #4cc9f0;
+            --accent-secondary: #4361ee;
+            --accent-warning: #f72585;
+            --accent-success: #4caf50;
+            --border-color: #333333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(30, 30, 30, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Styles - SAME AS BOOKING.HTML */
+        header {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.95) 0%, rgba(58, 12, 163, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: white;
+            color: var(--accent-primary);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+
+        .theme-toggle {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 4rem 0 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            margin-bottom: 2rem;
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+        }
+
+        .page-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Registration Section */
+        .registration-section {
+            padding: 2rem 0 4rem;
+        }
+
+        /* Progress Steps */
+        .registration-progress {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .registration-progress::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 50px;
+            right: 50px;
+            height: 3px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .registration-progress::before {
+                display: none;
+            }
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            border: 3px solid var(--border-color);
+            transition: var(--transition);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .progress-step.active .step-circle {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .progress-step.completed .step-circle {
+            background: var(--accent-success);
+            color: white;
+            border-color: transparent;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .progress-step.active .step-label {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Form Sections */
+        .form-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-primary);
+        }
+
+        .form-section h2 i {
+            color: var(--accent-primary);
+            font-size: 1.5rem;
+        }
+
+        .form-note {
+            background: rgba(67, 97, 238, 0.1);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.25rem;
+            border-radius: var(--radius);
+            margin: 1.5rem 0 2rem;
+            color: var(--text-primary);
+        }
+
+        .form-note i {
+            color: var(--accent-primary);
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .form-note.warning {
+            background: rgba(247, 37, 133, 0.1);
+            border-left-color: var(--accent-warning);
+        }
+
+        .form-note.warning i {
+            color: var(--accent-warning);
+        }
+
+        /* Form Layout */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: var(--accent-warning);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236c757d' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+            padding-right: 2.5rem;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        /* Pet Photo Upload */
+        .pet-photo-upload {
+            text-align: center;
+            padding: 3rem 2rem;
+            border: 3px dashed var(--border-color);
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 2rem;
+            background: var(--bg-primary);
+        }
+
+        .pet-photo-upload:hover {
+            border-color: var(--accent-primary);
+            background: rgba(67, 97, 238, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .pet-photo-upload i {
+            font-size: 3.5rem;
+            color: var(--text-tertiary);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .pet-photo-upload:hover i {
+            color: var(--accent-primary);
+            transform: scale(1.1);
+        }
+
+        .pet-photo-upload h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .pet-photo-upload p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .photo-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--accent-primary);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.2);
+            display: none;
+        }
+
+        /* Review Summary */
+        .review-summary {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .review-summary h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .review-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .review-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .review-section h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .review-section h4 i {
+            color: var(--accent-primary);
+        }
+
+        .review-item {
+            display: flex;
+            margin-bottom: 0.75rem;
+        }
+
+        .review-item strong {
+            font-weight: 600;
+            color: var(--text-primary);
+            min-width: 180px;
+        }
+
+        .review-item span {
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        /* Form Check */
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 2rem 0;
+        }
+
+        .form-check input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .form-check label {
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .form-check a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-check a:hover {
+            text-decoration: underline;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions button {
+                width: 100%;
+            }
+        }
+
+        /* Buttons */
+        .cta-button {
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Space Grotesk', sans-serif;
+            text-decoration: none;
+        }
+
+        .cta-button.primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .cta-button.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+
+        .cta-button.success {
+            background: linear-gradient(135deg, var(--accent-success), #3a0ca3);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 201, 240, 0.3);
+        }
+
+        .cta-button.success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 201, 240, 0.4);
+        }
+
+        /* Footer - SAME AS BOOKING.HTML */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            width: 20px;
+            color: var(--accent-primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-tertiary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                margin-top: 1rem;
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                padding: 1rem;
+                border-radius: var(--radius);
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .form-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .review-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.25rem;
+            }
+            
+            .review-item strong {
+                min-width: auto;
+            }
+        }
+
+        /* Utility Classes */
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 1rem; }
+        .mt-4 { margin-top: 1.5rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 1rem; }
+        .mb-4 { margin-bottom: 1.5rem; }
+        .text-center { text-align: center; }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Header SAME AS BOOKING.HTML -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">HT</div>
+                <span>Happy Tails</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="features.html" class="nav-link">
+                    <i class="fas fa-star"></i> Features
+                </a>
+                <a href="register.html" class="nav-link active">
+                    <i class="fas fa-paw"></i> Register Pet
+                </a>
+                <a href="booking.html" class="nav-link">
+                    <i class="fas fa-calendar"></i> Book Now
+                </a>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <div class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Register Your Pet</h1>
+            <p class="page-subtitle">Create a digital passport for quick check-ins and personalized care</p>
+        </div>
+    </section>
+
+    <!-- Progress Steps -->
+    <div class="container">
+        <div class="registration-progress">
+            <div class="progress-step active" id="step-owner">
+                <div class="step-circle">1</div>
+                <div class="step-label">Owner Info</div>
+            </div>
+            <div class="progress-step" id="step-pet">
+                <div class="step-circle">2</div>
+                <div class="step-label">Pet Details</div>
+            </div>
+            <div class="progress-step" id="step-medical">
+                <div class="step-circle">3</div>
+                <div class="step-label">Medical Info</div>
+            </div>
+            <div class="progress-step" id="step-confirm">
+                <div class="step-circle">4</div>
+                <div class="step-label">Confirm</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="registration-section">
+        <div class="container">
+            <form id="registration-form">
+                
+                <!-- Step 1: Owner Information -->
+                <div class="form-section" id="owner-section">
+                    <h2><i class="fas fa-user"></i> Owner Information</h2>
+                    
+                    <div class="form-note">
+                        <i class="fas fa-info-circle"></i>
+                        This information will be used for appointment notifications and account management.
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">Full Name</label>
+                            <input type="text" id="owner-name" class="form-control" placeholder="Juan Dela Cruz" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Email Address</label>
+                            <input type="email" id="owner-email" class="form-control" placeholder="juan@example.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">Phone Number</label>
+                            <input type="tel" id="owner-phone" class="form-control" placeholder="09123456789" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Address</label>
+                            <input type="text" id="owner-address" class="form-control" placeholder="Street, City, Province">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Emergency Contact Name</label>
+                            <input type="text" id="emergency-name" class="form-control" placeholder="Maria Dela Cruz">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Emergency Contact Phone</label>
+                            <input type="tel" id="emergency-phone" class="form-control" placeholder="09198765432">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Pet Details -->
+                <div class="form-section" id="pet-section" style="display: none;">
+                    <h2><i class="fas fa-paw"></i> Pet Details</h2>
+                    
+                    <div class="form-note">
+                        <i class="fas fa-info-circle"></i> This information will appear on your pet's digital passport and QR code.
+                    </div>
+                    
+                    <!-- Pet Photo Upload -->
+                    <div class="pet-photo-upload" id="photo-upload">
+                        <img id="photo-preview" class="photo-preview" alt="Pet photo preview">
+                        <i class="fas fa-camera" id="camera-icon"></i>
+                        <h4>Upload Pet Photo</h4>
+                        <p>Click to upload a photo of your pet (optional)</p>
+                        <input type="file" id="pet-photo" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">Pet Name</label>
+                            <input type="text" id="pet-name" class="form-control" placeholder="Brownie" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Pet Type</label>
+                            <select id="pet-type" class="form-control" required>
+                                <option value="">Select type</option>
+                                <option value="dog">Dog</option>
+                                <option value="cat">Cat</option>
+                                <option value="bird">Bird</option>
+                                <option value="rabbit">Rabbit</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">Breed</label>
+                            <select id="pet-breed" class="form-control" required>
+                                <option value="">Select breed</option>
+                                <optgroup label="Dogs">
+                                    <option value="Shih Tzu">Shih Tzu</option>
+                                    <option value="Golden Retriever">Golden Retriever</option>
+                                    <option value="Poodle">Poodle</option>
+                                    <option value="Aspin">Aspin (Local Breed)</option>
+                                    <option value="German Shepherd">German Shepherd</option>
+                                    <option value="Labrador Retriever">Labrador Retriever</option>
+                                </optgroup>
+                                <optgroup label="Cats">
+                                    <option value="Persian">Persian</option>
+                                    <option value="Siamese">Siamese</option>
+                                    <option value="Maine Coon">Maine Coon</option>
+                                    <option value="Local Cat">Local Cat</option>
+                                </optgroup>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Breed (if other)</label>
+                            <input type="text" id="pet-breed-other" class="form-control" placeholder="Enter breed" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" id="pet-dob" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Age</label>
+                            <input type="text" id="pet-age" class="form-control" placeholder="Will be calculated from date of birth" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Weight (kg)</label>
+                            <input type="number" id="pet-weight" class="form-control" placeholder="e.g., 5" step="0.1" min="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Color/Markings</label>
+                            <input type="text" id="pet-color" class="form-control" placeholder="e.g., Brown and white">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">Gender</label>
+                            <select id="pet-gender" class="form-control" required>
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Microchip ID (if any)</label>
+                            <input type="text" id="microchip-id" class="form-control" placeholder="e.g., 985112000123456">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Medical Information -->
+                <div class="form-section" id="medical-section" style="display: none;">
+                    <h2><i class="fas fa-heartbeat"></i> Medical Information</h2>
+                    
+                    <div class="form-note">
+                        <i class="fas fa-info-circle"></i> This information helps us provide the best care for your pet. All information is kept confidential.
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Veterinarian Name & Clinic</label>
+                        <input type="text" id="vet-name" class="form-control" placeholder="Dr. Santos - Animal Care Clinic">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Veterinarian Contact</label>
+                            <input type="text" id="vet-contact" class="form-control" placeholder="(032) 456-7890">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Medical Conditions</label>
+                        <textarea id="medical-conditions" class="form-control" rows="3" placeholder="Any chronic conditions, disabilities, or special needs"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Allergies</label>
+                        <textarea id="allergies" class="form-control" rows="3" placeholder="Food allergies, medication allergies, environmental allergies"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Current Medications</label>
+                        <textarea id="medications" class="form-control" rows="3" placeholder="List all current medications and dosages"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Vaccination History</label>
+                        <textarea id="vaccinations" class="form-control" rows="3" placeholder="List recent vaccinations and dates"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Dietary Restrictions</label>
+                        <textarea id="dietary-restrictions" class="form-control" rows="2" placeholder="Special diet or feeding instructions"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Behavior Notes</label>
+                        <textarea id="behavior-notes" class="form-control" rows="3" placeholder="Temperament, socialization, triggers, special handling instructions"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Grooming Preferences</label>
+                        <textarea id="grooming-preferences" class="form-control" rows="3" placeholder="Preferred haircut style, shampoo, specific areas to avoid"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Review & Confirm -->
+                <div class="form-section" id="confirm-section" style="display: none;">
+                    <h2><i class="fas fa-check-circle"></i> Review & Confirm</h2>
+                    
+                    <div class="form-note">
+                        <i class="fas fa-info-circle"></i> Please review all information before submitting. You can go back to make changes.
+                    </div>
+                    
+                    <div class="review-summary">
+                        <h3>Registration Summary</h3>
+                        
+                        <div class="review-section">
+                            <h4><i class="fas fa-user"></i> Owner Information</h4>
+                            <div class="review-item">
+                                <strong>Name:</strong> <span id="review-owner-name">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Email:</strong> <span id="review-owner-email">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Phone:</strong> <span id="review-owner-phone">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="review-section">
+                            <h4><i class="fas fa-paw"></i> Pet Information</h4>
+                            <div class="review-item">
+                                <strong>Pet Name:</strong> <span id="review-pet-name">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Type & Breed:</strong> <span id="review-pet-breed">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Age:</strong> <span id="review-pet-age">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Gender:</strong> <span id="review-pet-gender">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="review-section">
+                            <h4><i class="fas fa-heartbeat"></i> Medical Information</h4>
+                            <div class="review-item">
+                                <strong>Medical Conditions:</strong> <span id="review-medical-conditions">None specified</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Allergies:</strong> <span id="review-allergies">None specified</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Veterinarian:</strong> <span id="review-vet-name">None specified</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-note warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        By submitting this registration, you agree to our <a href="#" style="color: var(--accent-warning); font-weight: 600;">Terms of Service</a> and confirm that all information provided is accurate.
+                    </div>
+                    
+                    <div class="form-check mt-4">
+                        <input type="checkbox" id="terms-agreement" required>
+                        <label for="terms-agreement">I agree to the terms and conditions</label>
+                    </div>
+                </div>
+                
+                <!-- Form Navigation Buttons -->
+                <div class="form-actions">
+                    <button type="button" class="cta-button secondary" id="prev-btn" style="display: none;">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    
+                    <div style="flex: 1;"></div>
+                    
+                    <button type="button" class="cta-button primary" id="next-btn">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <button type="submit" class="cta-button success" id="submit-btn" style="display: none;">
+                        <i class="fas fa-check"></i> Complete Registration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Happy Tails</h3>
+                    <p>Revolutionizing pet care through digital innovation and smart technology.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="features.html"><i class="fas fa-star"></i> Features</a></li>
+                        <li><a href="register.html"><i class="fas fa-paw"></i> Register Pet</a></li>
+                        <li><a href="booking.html"><i class="fas fa-calendar"></i> Booking</a></li>
+                        <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@happytails.com</li>
+                        <li><i class="fas fa-phone"></i> (032) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> San Carlos City, Philippines</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Happy Tails Pet Management System. All rights reserved.</p>
+                <p>BSIT Capstone Project - Central Philippines State University</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('show');
+        });
+
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.className = savedTheme;
+            updateThemeIcon(savedTheme);
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            if (body.classList.contains('dark-mode')) {
+                body.className = '';
+                localStorage.setItem('theme', '');
+                updateThemeIcon('');
+            } else {
+                body.className = 'dark-mode';
+                localStorage.setItem('theme', 'dark-mode');
+                updateThemeIcon('dark-mode');
+            }
+        });
+        
+        function updateThemeIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark-mode') {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        // Registration Form Multi-step Logic
+        const steps = ['owner', 'pet', 'medical', 'confirm'];
+        let currentStep = 0;
+        
+        // Form elements
+        const formSections = {
+            owner: document.getElementById('owner-section'),
+            pet: document.getElementById('pet-section'),
+            medical: document.getElementById('medical-section'),
+            confirm: document.getElementById('confirm-section')
+        };
+        
+        const stepElements = {
+            owner: document.getElementById('step-owner'),
+            pet: document.getElementById('step-pet'),
+            medical: document.getElementById('step-medical'),
+            confirm: document.getElementById('step-confirm')
+        };
+        
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const form = document.getElementById('registration-form');
+        
+        // Initialize form
+        showStep(currentStep);
+        
+        // Next button click
+        nextBtn.addEventListener('click', function() {
+            if (validateCurrentStep()) {
+                if (currentStep < steps.length - 1) {
+                    currentStep++;
+                    showStep(currentStep);
+                }
+            }
+        });
+        
+        // Previous button click
+        prevBtn.addEventListener('click', function() {
+            if (currentStep > 0) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        });
+        
+        // Show specific step
+        function showStep(stepIndex) {
+            // Hide all sections
+            Object.values(formSections).forEach(section => {
+                if (section) section.style.display = 'none';
+            });
+            
+            // Show current section
+            const currentStepKey = steps[stepIndex];
+            if (formSections[currentStepKey]) {
+                formSections[currentStepKey].style.display = 'block';
+            }
+            
+            // Update progress steps
+            updateProgressSteps(stepIndex);
+            
+            // Update buttons
+            prevBtn.style.display = stepIndex > 0 ? 'flex' : 'none';
+            nextBtn.style.display = stepIndex < steps.length - 1 ? 'flex' : 'none';
+            submitBtn.style.display = stepIndex === steps.length - 1 ? 'flex' : 'none';
+            
+            // Update review section if on confirm step
+            if (stepIndex === steps.length - 1) {
+                updateReviewSummary();
+            }
+        }
+        
+        // Update progress steps styling
+        function updateProgressSteps(currentIndex) {
+            steps.forEach((step, index) => {
+                const stepElement = stepElements[step];
+                if (stepElement) {
+                    stepElement.classList.remove('active', 'completed');
+                    if (index === currentIndex) {
+                        stepElement.classList.add('active');
+                    } else if (index < currentIndex) {
+                        stepElement.classList.add('completed');
+                    }
+                }
+            });
+        }
+        
+        // Validate current step
+        function validateCurrentStep() {
+            const currentStepKey = steps[currentStep];
+            let isValid = true;
+            
+            if (currentStepKey === 'owner') {
+                // Validate owner info
+                const requiredFields = ['owner-name', 'owner-email', 'owner-phone'];
+                requiredFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (field && !field.value.trim()) {
+                        field.style.borderColor = 'var(--accent-warning)';
+                        isValid = false;
+                    } else if (field) {
+                        field.style.borderColor = '';
+                    }
+                });
+                
+                // Validate email format
+                const emailField = document.getElementById('owner-email');
+                if (emailField && emailField.value.trim()) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(emailField.value)) {
+                        emailField.style.borderColor = 'var(--accent-warning)';
+                        alert('Please enter a valid email address');
+                        isValid = false;
+                    }
+                }
+            }
+            
+            if (currentStepKey === 'pet') {
+                // Validate pet info
+                const requiredFields = ['pet-name', 'pet-type', 'pet-breed', 'pet-gender'];
+                requiredFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (field && !field.value.trim()) {
+                        field.style.borderColor = 'var(--accent-warning)';
+                        isValid = false;
+                    } else if (field) {
+                        field.style.borderColor = '';
+                    }
+                });
+                
+                // Calculate age if DOB is provided
+                const dobField = document.getElementById('pet-dob');
+                const ageField = document.getElementById('pet-age');
+                if (dobField && dobField.value && ageField) {
+                    const dob = new Date(dobField.value);
+                    const today = new Date();
+                    let age = today.getFullYear() - dob.getFullYear();
+                    const monthDiff = today.getMonth() - dob.getMonth();
+                    
+                    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                        age--;
+                    }
+                    
+                    ageField.value = age > 0 ? `${age} years old` : 'Less than 1 year';
+                }
+            }
+            
+            if (!isValid) {
+                alert('Please fill in all required fields (marked with *)');
+            }
+            
+            return isValid;
+        }
+        
+        // Update review summary
+        function updateReviewSummary() {
+            // Owner info
+            document.getElementById('review-owner-name').textContent = 
+                document.getElementById('owner-name').value || '-';
+            document.getElementById('review-owner-email').textContent = 
+                document.getElementById('owner-email').value || '-';
+            document.getElementById('review-owner-phone').textContent = 
+                document.getElementById('owner-phone').value || '-';
+            
+            // Pet info
+            document.getElementById('review-pet-name').textContent = 
+                document.getElementById('pet-name').value || '-';
+            
+            const petType = document.getElementById('pet-type').value;
+            let breed = document.getElementById('pet-breed').value;
+            if (breed === 'other') {
+                breed = document.getElementById('pet-breed-other').value || 'Other';
+            }
+            document.getElementById('review-pet-breed').textContent = 
+                `${petType ? petType.charAt(0).toUpperCase() + petType.slice(1) : ''}${petType && breed ? ' • ' : ''}${breed}` || '-';
+            
+            document.getElementById('review-pet-age').textContent = 
+                document.getElementById('pet-age').value || '-';
+            document.getElementById('review-pet-gender').textContent = 
+                document.getElementById('pet-gender').value ? 
+                document.getElementById('pet-gender').value.charAt(0).toUpperCase() + 
+                document.getElementById('pet-gender').value.slice(1) : '-';
+            
+            // Medical info
+            document.getElementById('review-medical-conditions').textContent = 
+                document.getElementById('medical-conditions').value || 'None specified';
+            document.getElementById('review-allergies').textContent = 
+                document.getElementById('allergies').value || 'None specified';
+            document.getElementById('review-vet-name').textContent = 
+                document.getElementById('vet-name').value || 'None specified';
+        }
+        
+        // Photo upload functionality
+        const photoUpload = document.getElementById('photo-upload');
+        const petPhotoInput = document.getElementById('pet-photo');
+        const photoPreview = document.getElementById('photo-preview');
+        const cameraIcon = document.getElementById('camera-icon');
+        
+        photoUpload.addEventListener('click', function() {
+            petPhotoInput.click();
+        });
+        
+        petPhotoInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photoPreview.src = e.target.result;
+                    photoPreview.style.display = 'block';
+                    cameraIcon.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Breed other field toggle
+        const breedSelect = document.getElementById('pet-breed');
+        const breedOtherField = document.getElementById('pet-breed-other');
+        
+        breedSelect.addEventListener('change', function() {
+            if (this.value === 'other') {
+                breedOtherField.style.display = 'block';
+            } else {
+                breedOtherField.style.display = 'none';
+                breedOtherField.value = '';
+            }
+        });
+        
+        // Date of birth age calculation
+        const dobField = document.getElementById('pet-dob');
+        const ageField = document.getElementById('pet-age');
+        
+        dobField.addEventListener('change', function() {
+            if (this.value) {
+                const dob = new Date(this.value);
+                const today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                const monthDiff = today.getMonth() - dob.getMonth();
+                
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
+                
+                ageField.value = age > 0 ? `${age} years old` : 'Less than 1 year';
+            } else {
+                ageField.value = '';
+            }
+        });
+        
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check terms agreement
+            const termsCheckbox = document.getElementById('terms-agreement');
+            if (!termsCheckbox.checked) {
+                alert('Please agree to the terms and conditions');
+                return;
+            }
+            
+            // Validate all steps
+            let allValid = true;
+            for (let i = 0; i < steps.length - 1; i++) {
+                currentStep = i;
+                if (!validateCurrentStep()) {
+                    allValid = false;
+                    break;
+                }
+            }
+            currentStep = steps.length - 1;
+            
+            if (!allValid) {
+                alert('Please complete all required fields before submitting');
+                return;
+            }
+            
+            // Collect form data
+            const formData = {
+                owner: {
+                    name: document.getElementById('owner-name').value,
+                    email: document.getElementById('owner-email').value,
+                    phone: document.getElementById('owner-phone').value,
+                    address: document.getElementById('owner-address').value,
+                    emergencyName: document.getElementById('emergency-name').value,
+                    emergencyPhone: document.getElementById('emergency-phone').value
+                },
+                pet: {
+                    name: document.getElementById('pet-name').value,
+                    type: document.getElementById('pet-type').value,
+                    breed: document.getElementById('pet-breed').value === 'other' ? 
+                           document.getElementById('pet-breed-other').value : 
+                           document.getElementById('pet-breed').value,
+                    dob: document.getElementById('pet-dob').value,
+                    age: document.getElementById('pet-age').value,
+                    weight: document.getElementById('pet-weight').value,
+                    color: document.getElementById('pet-color').value,
+                    gender: document.getElementById('pet-gender').value,
+                    microchipId: document.getElementById('microchip-id').value,
+                    photo: photoPreview.src || null
+                },
+                medical: {
+                    vetName: document.getElementById('vet-name').value,
+                    vetContact: document.getElementById('vet-contact').value,
+                    conditions: document.getElementById('medical-conditions').value,
+                    allergies: document.getElementById('allergies').value,
+                    medications: document.getElementById('medications').value,
+                    vaccinations: document.getElementById('vaccinations').value,
+                    dietaryRestrictions: document.getElementById('dietary-restrictions').value,
+                    behaviorNotes: document.getElementById('behavior-notes').value,
+                    groomingPreferences: document.getElementById('grooming-preferences').value
+                },
+                registrationDate: new Date().toISOString(),
+                petId: 'HT-' + Date.now().toString().slice(-6)
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('happyTailsPet', JSON.stringify(formData));
+            
+            // Show success message and redirect
+            alert('Pet registration successful! Your pet has been registered and a QR code has been generated.');
+            
+            // Redirect to QR display page
+            window.location.href = 'qr-display.html';
+        });
+    </script>
+</body>
+</html>

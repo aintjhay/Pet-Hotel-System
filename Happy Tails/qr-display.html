@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code | Happy Tails Pet Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .qr-success-container {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(58, 12, 163, 0.1));
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-left: 5px solid var(--accent-primary);
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 2rem;
+        }
+        
+        .qr-display-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: center;
+            align-items: flex-start;
+            margin: 3rem 0;
+        }
+        
+        .qr-main-card {
+            background: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 500px;
+            border: 2px solid var(--border-color);
+        }
+        
+        .qr-code-container {
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--radius);
+            display: inline-block;
+            border: 1px solid var(--border-color);
+        }
+        
+        .pet-id-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 1.5rem 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .qr-info-card {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .qr-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        
+        .qr-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        
+        .qr-action-btn:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .qr-action-btn i {
+            color: var(--accent-primary);
+        }
+        
+        .usage-tips {
+            margin-top: 3rem;
+        }
+        
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+        }
+        
+        .tip-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .scanner-preview {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            border: 2px solid var(--border-color);
+        }
+        
+        .scanner-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes scanner {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(100px); opacity: 0; }
+        }
+        
+        .scanner-icon::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: var(--accent-primary);
+            border-radius: 5px;
+            animation: scanner 2s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .qr-display-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .qr-main-card, .qr-info-card {
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            .qr-actions {
+                flex-direction: column;
+            }
+            
+            .qr-action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <header class="glass">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">HT</div>
+                <span>Happy Tails</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="features.html" class="nav-link">Features</a>
+                <a href="register.html" class="nav-link">Register Pet</a>
+                <a href="booking.html" class="nav-link">Book Now</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <div class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Pet QR Code</h1>
+            <p class="page-subtitle">Your pet's digital passport for quick check-ins</p>
+        </div>
+    </section>
+
+    <section class="qr-display-section">
+        <div class="container">
+            <!-- Success Message -->
+            <div class="qr-success-container">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2>Registration Complete!</h2>
+                <p>Your pet's QR code has been generated. Save it for quick check-ins at Happy Tails.</p>
+                <p class="mt-2" style="color: var(--text-tertiary);">
+                    <i class="fas fa-info-circle"></i> This QR code contains your pet's profile information for instant access.
+                </p>
+            </div>
+            
+            <!-- QR Code Display -->
+            <div class="qr-display-wrapper">
+                <div class="qr-main-card">
+                    <h3><i class="fas fa-qrcode"></i> Digital Pet Passport</h3>
+                    <div class="qr-code-container">
+                        <div id="qrcode"></div>
+                    </div>
+                    <div class="pet-id-display" id="pet-id-display">ID: Loading...</div>
+                    <p style="color: var(--text-secondary);">
+                        Scan this code at Happy Tails for instant check-in and profile access
+                    </p>
+                    
+                    <div class="qr-actions">
+                        <a href="#" class="qr-action-btn" id="download-qr">
+                            <i class="fas fa-download"></i>
+                            <span>Download QR</span>
+                        </a>
+                        <a href="#" class="qr-action-btn" id="print-qr">
+                            <i class="fas fa-print"></i>
+                            <span>Print QR</span>
+                        </a>
+                        <a href="dashboard.html" class="qr-action-btn">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Go to Dashboard</span>
+                        </a>
+                        <a href="booking.html" class="qr-action-btn">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Book Appointment</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="qr-info-card">
+                    <h3><i class="fas fa-info-circle"></i> How to Use Your QR Code</h3>
+                    
+                    <div class="usage-tips">
+                        <div class="tip-item">
+                            <div class="tip-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Save to Your Phone</h4>
+                                <p>Screenshot the QR code and save it to your phone's gallery for easy access.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <div class="tip-icon">
+                                <i class="fas fa-print"></i>
+                            </div>
+                            <div>
+                                <h4>Print a Copy</h4>
+                                <p>Print and keep in your car, pet carrier, or give to pet sitters for emergencies.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <div class="tip-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div>
+                                <h4>Check-in at Happy Tails</h4>
+                                <p>Show the QR code at the front desk for instant profile access and faster service.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <div class="tip-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Automatic Updates</h4>
+                                <p>All grooming visits and medical notes automatically update in the digital profile.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scanner Preview -->
+            <div class="scanner-preview">
+                <h3><i class="fas fa-camera"></i> How Staff Will Scan Your Code</h3>
+                <div class="scanner-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <p>Happy Tails staff will scan your QR code using our tablet system to instantly access:</p>
+                
+                <div class="features-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0;">
+                    <div class="feature-mini">
+                        <i class="fas fa-user" style="color: var(--accent-primary);"></i>
+                        <span>Owner Information</span>
+                    </div>
+                    <div class="feature-mini">
+                        <i class="fas fa-paw" style="color: var(--accent-primary);"></i>
+                        <span>Pet Details</span>
+                    </div>
+                    <div class="feature-mini">
+                        <i class="fas fa-heartbeat" style="color: var(--accent-primary);"></i>
+                        <span>Medical Notes</span>
+                    </div>
+                    <div class="feature-mini">
+                        <i class="fas fa-cut" style="color: var(--accent-primary);"></i>
+                        <span>Grooming Preferences</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Emergency Info -->
+            <div class="form-note" style="margin-top: 3rem; background: rgba(247, 37, 133, 0.1); border-color: var(--accent-warning);">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Emergency Use:</strong> In case your pet gets lost, this QR code can be scanned by anyone with a smartphone to access your contact information and help reunite you with your pet.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Happy Tails</h3>
+                    <p>Revolutionizing pet care through digital innovation and smart technology.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="features.html"><i class="fas fa-star"></i> Features</a></li>
+                        <li><a href="register.html"><i class="fas fa-paw"></i> Register Pet</a></li>
+                        <li><a href="booking.html"><i class="fas fa-calendar"></i> Booking</a></li>
+                        <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@happytails.com</li>
+                        <li><i class="fas fa-phone"></i> (032) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> San Carlos City, Philippines</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Happy Tails Pet Management System. All rights reserved.</p>
+                <p>BSIT Capstone Project - Central Philippines State University</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <script src="js/theme.js"></script>
+    <script src="js/qr-system.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load pet data and generate QR code
+            const savedProfile = localStorage.getItem('happyTailsPetProfile');
+            if (savedProfile) {
+                const petData = JSON.parse(savedProfile);
+                generateQRCode(petData);
+            } else {
+                // If no pet data, redirect to registration
+                window.location.href = 'register.html';
+            }
+            
+            // Set up download button
+            document.getElementById('download-qr').addEventListener('click', function(e) {
+                e.preventDefault();
+                downloadQRCode();
+            });
+            
+            // Set up print button
+            document.getElementById('print-qr').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.print();
+            });
+        });
+        
+        function generateQRCode(petData) {
+            const qrContainer = document.getElementById('qrcode');
+            const petIdDisplay = document.getElementById('pet-id-display');
+            
+            // Generate profile URL
+            const profileUrl = `https://happytails.com/profile?id=${petData.owner_id}`;
+            
+            // Clear previous QR code
+            qrContainer.innerHTML = '';
+            
+            // Generate new QR code
+            QRCode.toCanvas(qrContainer, profileUrl, {
+                width: 200,
+                height: 200,
+                margin: 1,
+                color: {
+                    dark: '#000000',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) {
+                    console.error('QR Code generation error:', error);
+                    qrContainer.innerHTML = '<p style="color: var(--accent-warning);">Error generating QR code. Please try again.</p>';
+                }
+            });
+            
+            // Update pet ID display
+            petIdDisplay.textContent = `ID: ${petData.owner_id}`;
+        }
+        
+        function downloadQRCode() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                const petData = JSON.parse(localStorage.getItem('happyTailsPetProfile') || '{}');
+                const petName = petData.pets?.[0]?.name || 'pet';
+                link.download = `happy-tails-${petName}-qrcode.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // Show download confirmation
+                alert(`QR Code downloaded as ${link.download}`);
+            }
+        }
+    </script>
+</body>
+</html>
